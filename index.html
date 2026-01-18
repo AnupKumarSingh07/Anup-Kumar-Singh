@@ -10,187 +10,11 @@
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    </style>
 
-    :root{
-      --bg:#1d2137;          /* Dark navy */
-      --card:#474f5c;        /* Slate */
-      --text:#e5e7eb;        /* Soft white */
-      --accent:#38bdf8;      /* Sky blue */
-    }
+     <!-- CSS File -->
+  <link rel="stylesheet" href="style.css">
 
-    body.light{
-      --bg:#f8fafc;
-      --card:#ffffff;
-      --text:#010101;
-      --accent:#2563eb;
-    }
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:'Poppins',sans-serif
-    }
-
-    body{
-      background:var(--bg);
-      color:var(--text);
-      line-height:1.7;
-      transition:0.4s
-    }
-
-    header{
-      padding:90px 20px 70px;
-      text-align:center;
-      background:radial-gradient(circle at top, #1e293b, #020617)
-    }
-
-    body.light header{
-      background:linear-gradient(135deg,#e0f2fe,#f8fafc)
-    }
-
-    h1{font-size:46px;font-weight:700;letter-spacing:1px}
-    h2{font-size:32px;margin-bottom:30px;color:var(--accent)}
-
-    section{
-      padding:80px 20px;
-      max-width:1000px;
-      margin:auto
-    }
-
-    /* Profile */
-    .profile-img{
-      width:165px;
-      height:165px;
-      border-radius:50%;
-      border:4px solid var(--accent);
-      margin-bottom:25px;
-      object-fit:cover;
-      box-shadow:0 0 30px rgba(49, 81, 118, 0.35)
-    }
-
-    /* Resume */
-    .resume-btn{
-      display:inline-block;
-      margin:28px 0;
-      padding:13px 32px;
-      background:linear-gradient(135deg,var(--accent),#60a5fa);
-      color:#020617;
-      border-radius:999px;
-      font-weight:600;
-      text-decoration:none;
-      transition:0.3s
-    }
-
-    .resume-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(56,189,248,0.35)}
-
-    /* Social */
-    .socials{
-      display:flex;
-      justify-content:center;
-      gap:26px;
-      font-size:24px;
-      margin-bottom:30px
-    }
-
-    .socials a{color:var(--text);transition:0.3s}
-    .socials a:hover{color:var(--accent);transform:scale(1.15)}
-
-    nav{
-      display:flex;
-      justify-content:center;
-      gap:26px;
-      flex-wrap:wrap
-    }
-
-    nav a{
-      color:var(--text);
-      text-decoration:none;
-      font-weight:500;
-      position:relative
-    }
-
-    nav a::after{
-      content:'';
-      position:absolute;
-      width:0;
-      height:2px;
-      left:0;
-      bottom:-6px;
-      background:var(--accent);
-      transition:0.3s
-    }
-
-    nav a:hover::after{width:100%}
-
-    /* Skills & Cards */
-    .skills ul{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-      gap:18px;
-      list-style:none
-    }
-
-    .skills li,.card{
-      background:linear-gradient(145deg,#6e809a,#0d0f16);
-      padding:20px;
-      border-radius:18px;
-      text-align:center;
-      box-shadow:0 15px 40px rgba(0, 0, 0, 0.35);
-      transition:0.3s
-    }
-
-    .skills li:hover,.card:hover{transform:translateY(-6px)}
-
-    .card{margin-bottom:18px}
-
-    /* Scroll Animation */
-    .reveal{
-      opacity:0;
-      transform:translateY(50px);
-      transition:1s
-    }
-
-    .reveal.active{
-      opacity:1;
-      transform:translateY(0)
-    }
-
-    /* Toggle */
-    .toggle{
-      position:fixed;
-      top:22px;
-      right:22px;
-      font-size:20px;
-      cursor:pointer;
-      background:var(--card);
-      padding:14px;
-      border-radius:50%;
-      z-index:1000;
-      box-shadow:0 8px 25px rgba(0,0,0,0.35)
-    }
-
-    footer{
-      text-align:center;
-      padding:24px;
-      background:var(--card)
-    }
-
-    /* Typing Cursor */
-    .cursor{
-      display:inline-block;
-      margin-left:4px;
-      width:2px;
-      height:1em;
-      background:var(--accent);
-      animation:blink 1s infinite
-    }
-
-    @keyframes blink{
-      0%,50%,100%{opacity:1}
-      25%,75%{opacity:0}
-    }
-  </style>
 </head>
 
 <body>
@@ -205,7 +29,7 @@
     <h1><span id="typing"></span><span class="cursor"></span></h1>
     <p>Front-End Developer | Web Developer</p>
 
-    <a href="MY.CV07.pdf" class="resume-btn" download>Download Resume</a>
+    <a href="MY.CV{07}.pdf" class="resume-btn" download>Download Resume</a>
 
     <div class="socials">
       <a href="https://www.instagram.com/a.n.u.p_07" target="_blank"><i class="fab fa-instagram"></i></a>
@@ -257,42 +81,7 @@
     <p>© 2026 Anup Singh. All rights reserved.</p>
   </footer>
 
-  <script>
-    // Scroll Reveal
-    const reveals = document.querySelectorAll('.reveal');
-
-    function revealOnScroll(){
-      reveals.forEach(el => {
-        const top = el.getBoundingClientRect().top;
-        if(top < window.innerHeight - 120){
-          el.classList.add('active');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll();
-
-    // Theme Toggle
-    function toggleTheme(){
-      document.body.classList.toggle('light');
-    }
-
-    // Typing Animation
-    const text = "Anup Kumar Singh";
-    const typingEl = document.getElementById('typing');
-    let index = 0;
-
-    function typeEffect(){
-      if(index < text.length){
-        typingEl.textContent += text.charAt(index);
-        index++;
-        setTimeout(typeEffect, 120);
-      }
-    }
-
-    typeEffect();
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
